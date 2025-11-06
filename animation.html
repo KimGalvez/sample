@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lottie Showcase — Kim Galvez</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <style>
+    * {box-sizing: border-box; margin: 0; padding: 0;}
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0b0b0b 0%, #000 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      background: linear-gradient(90deg, #00c3ff, #ffff1c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 45px;
+      width: 100%;
+      max-width: 1250px;
+      justify-items: center;
+    }
+    .card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 25px;
+      padding: 30px 0;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, rgba(0,255,255,0.2), transparent 60%);
+      animation: rotate 6s linear infinite;
+      z-index: 0;
+    }
+    @keyframes rotate {100% {transform: rotate(360deg);}}
+    .inner {position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;}
+    .lottie-box {width: 180px; height: 180px; margin-bottom: 15px;}
+    .title {font-weight: 600; font-size: 1.1rem; text-transform: uppercase; color: #00d1ff; text-align: center;}
+    .card:hover {transform: translateY(-10px) scale(1.03); box-shadow: 0 0 40px rgba(0,255,255,0.15);}
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card"><div class="inner"><div class="lottie-box" id="loading"></div><div class="title">Loading</div></div></div>
+    <div class="card"><div class="inner"><div class="lottie-box" id="success"></div><div class="title">Success</div></div></div>
+    <div class="card"><div class="inner"><div class="lottie-box" id="logo"></div><div class="title">Bouncing Logo</div></div></div>
+    <div class="card"><div class="inner"><div class="lottie-box" id="rocket"></div><div class="title">Rocket Launch</div></div></div>
+    <div class="card"><div class="inner"><div class="lottie-box" id="waves"></div><div class="title">Dynamic Waves</div></div></div>
+    <div class="card"><div class="inner"><div class="lottie-box" id="motion"></div><div class="title">Dynamic Motion</div></div></div>
+  </div>
+
+  <script>
+    const animations = [
+      {id: 'loading', path: 'https://assets10.lottiefiles.com/packages/lf20_usmfx6bp.json'},
+      {id: 'success', path: 'https://assets2.lottiefiles.com/packages/lf20_jbrw3hcz.json'},
+      {id: 'logo', path: 'https://assets4.lottiefiles.com/packages/lf20_touohxv0.json'},
+      {id: 'rocket', path: 'https://assets1.lottiefiles.com/packages/lf20_Tkwjw8.json'},
+      {id: 'waves', path: 'https://assets10.lottiefiles.com/packages/lf20_tno6cg2w.json'},
+      {id: 'motion', path: 'https://assets4.lottiefiles.com/packages/lf20_ygiuluqn.json'}
+    ];
+
+    animations.forEach(a => {
+      lottie.loadAnimation({
+        container: document.getElementById(a.id),
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: a.path
+      });
+    });
+  </script>
+</body>
+</html>
